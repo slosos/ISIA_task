@@ -65,6 +65,7 @@ public class Matriz {
         ret += "]\n";
         return ret;
     }
+    
     // Method to calculate the transpose (Invertir/Transpuesta)
     public Matriz transpuesta() {
         int filas = this.datos[0].length;
@@ -76,8 +77,31 @@ public class Matriz {
         for (int i = 0; i < columnas; i++) {
             for (int j = 0; j < filas; j++) {
                 // Swap columns and rows: Result(row, col) = Original(col, row)
-                // Note: Structure is datos[col][row]
                 resultado.datos[j][i] = this.datos[i][j];
+            }
+        }
+        return resultado;
+    }
+
+    // Method to multiply this matrix by another matrix 'b'
+    public Matriz multiplicar(Matriz b) throws DimensionesIncompatibles {
+        // Check if dimensions are compatible
+        if (this.datos.length != b.datos[0].length) {
+            throw new DimensionesIncompatibles("Columnas de A deben coincidir con Filas de B para multiplicar");
+        }
+        
+        int filasA = this.datos[0].length;
+        int columnasA = this.datos.length;
+        int columnasB = b.datos.length;
+        
+        // Create result matrix
+        Matriz resultado = new Matriz(filasA, columnasB, false);
+        
+        for (int i = 0; i < filasA; i++) {           
+            for (int j = 0; j < columnasB; j++) {    
+                for (int k = 0; k < columnasA; k++) { 
+                    resultado.datos[j][i] += this.datos[k][i] * b.datos[j][k];
+                }
             }
         }
         return resultado;
