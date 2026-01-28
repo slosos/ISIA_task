@@ -65,4 +65,21 @@ public class Matriz {
         ret += "]\n";
         return ret;
     }
+    // Method to calculate the transpose (Invertir/Transpuesta)
+    public Matriz transpuesta() {
+        int filas = this.datos[0].length;
+        int columnas = this.datos.length;
+        
+        // Create new matrix with swapped dimensions (Width becomes Height)
+        Matriz resultado = new Matriz(columnas, filas, false);
+        
+        for (int i = 0; i < columnas; i++) {
+            for (int j = 0; j < filas; j++) {
+                // Swap columns and rows: Result(row, col) = Original(col, row)
+                // Note: Structure is datos[col][row]
+                resultado.datos[j][i] = this.datos[i][j];
+            }
+        }
+        return resultado;
+    }
 }
