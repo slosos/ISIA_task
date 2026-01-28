@@ -65,4 +65,29 @@ public class Matriz {
         ret += "]\n";
         return ret;
     }
+    // Method to multiply this matrix by another matrix 'b'
+    public Matriz multiplicar(Matriz b) throws DimensionesIncompatibles {
+        // Check if dimensions are compatible: Cols of A must equal Rows of B
+        // Note: datos.length is columns, datos[0].length is rows
+        if (this.datos.length != b.datos[0].length) {
+            throw new DimensionesIncompatibles("Columnas de A deben coincidir con Filas de B para multiplicar");
+        }
+        
+        int filasA = this.datos[0].length;
+        int columnasA = this.datos.length;
+        int columnasB = b.datos.length;
+        
+        // Create result matrix: Rows of A x Cols of B
+        Matriz resultado = new Matriz(filasA, columnasB, false);
+        
+        for (int i = 0; i < filasA; i++) {           // Rows of A
+            for (int j = 0; j < columnasB; j++) {    // Cols of B
+                for (int k = 0; k < columnasA; k++) { // Common dimension
+                    // Access is datos[col][row]
+                    resultado.datos[j][i] += this.datos[k][i] * b.datos[j][k];
+                }
+            }
+        }
+        return resultado;
+    }
 }
