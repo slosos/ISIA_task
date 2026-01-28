@@ -106,4 +106,22 @@ public class Matriz {
         }
         return resultado;
     }
+    // --- Methods added for JUnit Testing ---
+    public int getCelda(int fila, int columna) {
+        return this.datos[columna][fila];
+    }
+
+    public void setCelda(int fila, int columna, int valor) {
+        this.datos[columna][fila] = valor;
+    }
+    
+    public boolean esIgual(Matriz m) {
+        if (!this.getDimension().equals(m.getDimension())) return false;
+        for(int i=0; i<this.datos.length; i++) { 
+            for(int j=0; j<this.datos[0].length; j++) { 
+                if (this.datos[i][j] != m.datos[i][j]) return false;
+            }
+        }
+        return true;
+    }
 }
